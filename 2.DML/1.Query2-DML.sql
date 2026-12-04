@@ -59,3 +59,37 @@ Select
 	id_subregion as idsubregion,
 	GETDATE() as fecha_registro
 from TURISMOPERU_JLLB.jllb.ciudad
+
+-- Cargar Datos Tabla Direccion (distritos)
+DELETE jllb.Direccion
+dbcc CHECKIDENT ('JLLB.Direccion', reseed, 0)
+ALTER TABLE jllb.direccion
+ALTER COLUMN altitud DECIMAL(10,2) NULL;
+
+ALTER TABLE jllb.direccion
+ALTER COLUMN longitud DECIMAL(11,8) NULL;
+
+select * from jllb.Direccion
+Select * from TURISMOPERU_JLLB.jllb.direccion
+
+INSERT INTO jllb.direccion
+SELECT
+    id_ciudad,
+    -- Extraer tipo de vía
+    LEFT(calle, CHARINDEX(' ', calle) - 1) AS tipo_calle,
+    -- Extraer nombre de la calle
+    LTRIM(
+        SUBSTRING(
+		calle,
+		CHARINDEX(' ', calle) + 1,
+        LEN(calle)
+    )) AS calle,
+    numero,
+    referencia,
+    codigo_postal,
+    latitud,
+    longitud,
+    altitud,
+    GETDATE() as fecha_registro
+FROM TURISMOPERU_JLLB.jllb.DIRECCION
+where id_direccion != 66;
