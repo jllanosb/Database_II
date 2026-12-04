@@ -777,6 +777,9 @@ CREATE TABLE Transporte.Vehiculo (
 	idproveedor int not NULL,
 	constraint FK_vehiculo_proveedor
 	foreign key (idproveedor) references Compras.Proveedor (idpersona),
+	idtipotransporte int not null,
+	constraint FK_transporte_tipo
+	Foreign key (idtipotransporte) References Transporte.Tipo_Transporte (idtipotransporte),
 	placa varchar(10) not null,
 	constraint UQ_placa UNIQUE (placa),
 	marca varchar(50),
