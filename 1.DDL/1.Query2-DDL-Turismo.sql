@@ -851,6 +851,12 @@ create table Lugar.Paquete(
 print 'Tabla Paquete Creada';
 go
 
+ALTER TABLE LUGAR.PAQUETE
+ADD descripcion varchar(MAX) null
+
+ALTER TABLE LUGAR.PAQUETE
+ALTER COLUMN descripcion varchar(MAX) null
+
 --Crear tabla Medio_Pago
 if OBJECT_ID('Ventas.Medio_Pago', 'U') is not null
 begin

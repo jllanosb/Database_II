@@ -153,3 +153,109 @@ INSERT INTO Ventas.Medio_Pago Values
 ('Tarjeta de Débito','Tarjeta',2.50,'Activo','2026-12-07 19:28:19.470'),
 ('Cheque','Transferencia',2.00,'Activo','2026-12-07 19:28:19.470'),
 ('Depósito Bancario','Transferencia',1.00,'Activo','2026-12-07 19:28:19.470');
+
+
+--Tabla Tipo Paquete
+Select * from Lugar.Tipo_Paquete
+Select * from turismoperu_jllb.jllb.tipo_paquete
+
+INSERT INTO lugar.Tipo_Paquete
+Select
+	nombre,
+	descripcion,
+	GETDATE() as fecha_registro
+from turismoperu_jllb.jllb.tipo_paquete
+
+--Tabla Tipo Habitacion
+Select * from Hospedaje.Tipo_Habitacion
+Select * from turismoperu_jllb.jllb.tipo_habitacion
+
+INSERT INTO Hospedaje.Tipo_Habitacion
+Select
+	nombrehabitacion,
+	capacidad_personas,
+	descripcion,
+	GETDATE() as fecha_registro
+from turismoperu_jllb.jllb.tipo_habitacion
+
+--Tabla Tipo Alojamiento
+Select * from Hospedaje.Tipo_Alojamiento
+Select * from turismoperu_jllb.jllb.tipo_alojamiento
+
+INSERT INTO Hospedaje.Tipo_Alojamiento
+Select
+	Nombre_Tipo,
+	descripcion,
+	icono_url,
+	GETDATE() as fecha_registro
+from turismoperu_jllb.jllb.tipo_alojamiento
+
+--Tabla Categoria Proveedor
+Select * from Compras.Categoria_Proveedor
+Select * from turismoperu_jllb.jllb.categoria_proveedor
+
+INSERT INTO Compras.Categoria_Proveedor
+Select
+	nombrecategoriaproveedor,
+	descripcion,
+	GETDATE() as fecha_registro
+from turismoperu_jllb.jllb.categoria_proveedor
+
+--Tabla Estado Reserva
+Select * from Ventas.Estado_Reserva
+Select * from turismoperu_jllb.jllb.estado_reserva
+
+INSERT INTO Ventas.Estado_Reserva
+Select
+	nombre,
+	descripcion,
+	GETDATE() as fecha_registro
+from turismoperu_jllb.jllb.estado_reserva
+
+--Tabla Lugar Turistico
+Select * from lugar.Lugar_turistico
+Select * from turismoperu_jllb.jllb.lugar_turistico
+
+delete lugar.Lugar_turistico
+dbcc checkident ("lugar.Lugar_turistico", reseed, 0)
+
+INSERT INTO lugar.Lugar_turistico
+Select
+	nombre,
+	descripcion,
+	precio_entrada,
+	horario_apertura,
+	horario_cierre,
+	calificacion,
+	estado,
+	GETDATE() as fecha_registro
+from turismoperu_jllb.jllb.lugar_turistico
+
+ALTER TABLE LUGAR.PAQUETE
+ADD descripcion varchar(MAX) null
+
+--Tabla Paquete 
+Select * from lugar.Paquete
+Select * from turismoperu_jllb.jllb.paquete
+
+delete lugar.paquete
+dbcc checkident ("lugar.paquete", reseed, 0)
+
+INSERT INTO lugar.Paquete
+Select
+	nombre as nombre_paquete,
+	id_tipo_paquete,
+	duracion_dias,
+	duracion_noches,
+	precio_base,
+	precio_por_persona_adicional,
+	capacidad_minima,
+	capacidad_maxima,
+	incluye_hospedaje,
+	incluye_transporte,
+	incluye_alimentacion,
+	incluye_alimentacion,
+	estado,
+	GETDATE() as fecha_registro,
+	descripcion
+from turismoperu_jllb.jllb.paquete
