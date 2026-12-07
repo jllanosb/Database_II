@@ -93,3 +93,63 @@ SELECT
     GETDATE() as fecha_registro
 FROM TURISMOPERU_JLLB.jllb.DIRECCION
 where id_direccion != 66;
+
+--Tabla Cargo RRHH
+Select * from RRHH.Cargo
+Select * from turismoperu_jllb.jllb.cargo
+
+INSERT INTO RRHH.Cargo
+Select
+	nombre as nomcargo,
+	descripcion,
+	salario_base,
+	GETDATE() as fecha_registro
+from turismoperu_jllb.jllb.cargo
+
+
+--Tabla Tipo Documento
+Select * from RRHH.TipoDocumento
+Select * from turismoperu_jllb.jllb.tipo_documento
+
+INSERT INTO RRHH.TipoDocumento
+Select
+	nombredoc,
+	abreviatura,
+	GETDATE() as fecha_registro
+from turismoperu_jllb.jllb.tipo_documento
+
+
+--Tabla Tipo Transporte
+Select * from Transporte.Tipo_Transporte
+Select * from turismoperu_jllb.jllb.tipo_transporte
+
+INSERT INTO Transporte.Tipo_Transporte
+Select
+	nombre,
+	descripcion,
+	GETDATE() as fecha_registro
+from turismoperu_jllb.jllb.tipo_transporte
+
+--Tabla Medio_Pago
+Select * from Ventas.Medio_Pago
+Select * from turismoperu_jllb.jllb.medio_pago
+
+delete Ventas.Medio_Pago
+dbcc checkident("Ventas.Medio_Pago", reseed, 0)
+
+INSERT INTO Ventas.Medio_Pago Values
+('Efectivo Soles','Efectivo',0.00,'Activo','2026-12-07 19:28:19.470'),
+('Efectivo Dólares','Efectivo',0.00,'Activo','2026-12-07 19:28:19.470'),
+('Visa','Tarjeta',3.50,'Activo','2026-12-07 19:28:19.470'),
+('Mastercard','Tarjeta',3.50,'Activo','2026-12-07 19:28:19.470'),
+('American Express','Tarjeta',4.00,'Activo','2026-12-07 19:28:19.470'),
+('Transferencia Bancaria','Transferencia',1.50,'Activo','2026-12-07 19:28:19.470'),
+('Yape','Billetera Digital',1.00,'Activo','2026-12-07 19:28:19.470'),
+('Plin','Billetera Digital',1.00,'Activo','2026-12-07 19:28:19.470'),
+('PayPal','Billetera Digital',4.50,'Activo','2026-12-07 19:28:19.470'),
+('Western Union','Transferencia',5.00,'Activo','2026-12-07 19:28:19.470'),
+('MoneyGram','Transferencia',5.50,'Activo','2026-12-07 19:28:19.470'),
+('Bitcoin','Billetera Digital',2.00,'Activo','2026-12-07 19:28:19.470'),
+('Tarjeta de Débito','Tarjeta',2.50,'Activo','2026-12-07 19:28:19.470'),
+('Cheque','Transferencia',2.00,'Activo','2026-12-07 19:28:19.470'),
+('Depósito Bancario','Transferencia',1.00,'Activo','2026-12-07 19:28:19.470');
