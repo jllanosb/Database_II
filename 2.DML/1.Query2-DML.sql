@@ -259,3 +259,55 @@ Select
 	GETDATE() as fecha_registro,
 	descripcion
 from turismoperu_jllb.jllb.paquete
+
+--Tabla Paquete Lugar
+Select * from lugar.Paquete_Lugar
+Select * from turismoperu_jllb.jllb.paquete_lugar
+
+INSERT INTO lugar.Paquete_Lugar
+Select
+	id_paquete,
+	id_lugarturistico,
+	orden_visita,
+	tiempo_visita_horas,
+	getdate() as fecha_registro
+from turismoperu_jllb.jllb.paquete_lugar
+
+--Tabla Direccion Lugar
+Select * from lugar.Direccion_LugarTuristico
+Select * from turismoperu_jllb.jllb.direccion_lugarturistico
+
+INSERT INTO lugar.Direccion_LugarTuristico
+Select
+	id_lugarturistico,
+	id_direccion,
+	tipo_direccion,
+	Punto_Referencia as referencia,
+	es_principal,
+	GETDATE () as fecha_registro
+from turismoperu_jllb.jllb.direccion_lugarturistico
+
+
+--Tabla RRHH Persona
+Select * from rrhh.Persona
+Select * from turismoperu_jllb.jllb.persona
+
+delete rrhh.Persona
+dbcc checkident ("rrhh.Persona", reseed, 0)
+
+INSERT INTO rrhh.Persona
+Select
+	tipo_persona,
+	nombres,
+	apaterno,
+	amaterno,
+	razon_social,
+	nombre_comercial,
+	id_tipo_documento,
+	numero_documento,
+	'(+51)'+telefono as astelefono,
+	email,
+	id_nacionalidad,
+	estado,
+	GETDATE () as fecha_registro
+from turismoperu_jllb.jllb.persona
