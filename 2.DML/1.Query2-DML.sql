@@ -353,3 +353,77 @@ INSERT INTO compras.proveedor (
 (85,  'PROV-00085', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 13, GETDATE()),
 (86,  'PROV-00086', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 14, GETDATE()),
 (87,  'PROV-00087', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 15, GETDATE());
+
+--Tabla Persona
+INSERT INTO rrhh.Persona
+SELECT
+    tipo_persona,
+    nombres,
+    apaterno,
+    amaterno,
+    razon_social,
+    nombre_comercial,
+    idtipodocumento,
+    numero_documento,
+	telefono,
+    email,
+    idnacionalidad,
+    estado,
+    GETDATE() AS fecha_registro
+FROM turismo_jllb.rrhh.persona
+
+--Tabla Proveedor
+SELECT * FROM Compras.Proveedor
+insert into compras.Proveedor
+select
+	idpersona,
+	cod_proveedor,
+	fecha_fin_relacion,
+	fecha_fin_relacion,
+	sitio_web,
+	requiere_contrato,
+	estado_proveedor,idcat_proveedor,
+	getdate() as fecha_Registro
+from turismo_jllb.Compras.Proveedor
+
+--Tabla Direccion_Proveedor
+INSERT INTO TURISMO_JLLB.COMPRAS.Direccion_Proveedor
+values (87,64, 'Fiscal',0,'Activo',getdate())
+
+--> 'Fiscal', 'Envio', 'Fisica', 'Atencion', 'Pago',
+-->'Sucursal', 'Almacen', 'Operativa'
+
+SELECT * FROM Compras.Direccion_Proveedor
+insert into compras.Direccion_Proveedor
+select *
+from turismo_jllb.Compras.Direccion_Proveedor
+
+-- Tabla Hospedaje Alojamiento
+SELECT * from Hospedaje.Alojamiento
+insert into Hospedaje.Alojamiento
+select
+	id_tipoalojamiento,
+	nombre,
+	Telefono,
+	Email as correo,
+	Categoria_Estrellas,
+	GETDATE() as fecha_registro
+from TURISMOPERU_JLLB.jllb.alojamiento
+
+--Tabla Direccion_Alojamiento
+SELECT * from Hospedaje.Direccion_Alojamiento
+INSERT INTO Hospedaje.Direccion_Alojamiento
+select
+	id_alojamiento,
+	id_direccion,
+	tipo_direccion,
+	Punto_Referencia as referencia,
+	es_principal,
+	GETDATE() as fecha_registro
+from TURISMOPERU_JLLB.jllb.direccion_alojamiento
+
+/*
+insert into compras.direccion_alojamiento
+select *
+from turismo_jllb.direccion_alojamiento
+*/
