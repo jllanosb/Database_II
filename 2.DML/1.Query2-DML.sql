@@ -429,6 +429,8 @@ from turismo_jllb.direccion_alojamiento
 */
 
 --Tabla Direccion_Alojamiento
+delete hospedaje.habitacion
+dbcc checkident ("hospedaje.habitacion",reseed, 0)
 SELECT * from Hospedaje.Habitacion
 INSERT INTO Hospedaje.Habitacion
 select
@@ -451,7 +453,7 @@ select
 	GETDATE() as fecha_registro
 from TURISMOPERU_JLLB.jllb.Proveedor_Alojamiento
 
---Tabla Proveedor Alojamiento
+--Tabla vehiculo
 SELECT * from Transporte.Vehiculo
 INSERT INTO Transporte.Vehiculo
 select
@@ -520,17 +522,147 @@ select
 	*
 from TURISMO_JLLB.RRHH.empleado
 
+--Tabla Direccion_Empleado
+SELECT * from rrhh.Direccion_Empleado
+INSERT INTO rrhh.Direccion_Empleado
+select
+	id_persona,
+	id_direccion,
+	CASE
+        WHEN tipo_direccion = 'Entrega' THEN 'Casa'
+        WHEN tipo_direccion = 'Facturacion' THEN 'Trabajo'
+        ELSE tipo_direccion
+    END AS tipo_direccion,
+	es_principal,
+	'Activo' as estado_direccion,
+	GETDATE() as fecha_registro
+from TURISMOPERU_JLLB.jllb.Direccion_Empleado
 
+/*
+INSERT INTO RRHH.Direccion_Empleado
+select
+	*
+from TURISMO_JLLB.RRHH.Direccion_Empleado
+*/
 
+--Tabla cliente
+SELECT * from ventas.Cliente
+--INSERT INTO ventas.Cliente
+select
+*
+from TURISMOPERU_JLLB.jllb.Cliente
 
+INSERT INTO ventas.cliente
+VALUES
+(1, '1985-03-15', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(2, '1990-07-22', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(3, '1978-11-08', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(4, '1995-02-14', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(5, '1982-09-30', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(6, '1988-05-19', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(7, '1975-12-25', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(8, '1993-04-07', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(9, '1980-08-11', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(10, '1998-01-28', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(11, '1992-06-17', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(12, '1987-10-03', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(13, '1994-03-21', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(14, '1983-07-14', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(15, '1991-11-29', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(16, '1986-02-08', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(17, '1979-09-16', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(18, '1996-05-25', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(19, '1984-12-12', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(20, '1990-04-03', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(21, '1988-08-27', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(22, '1976-01-19', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(23, '1993-06-09', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(24, '1981-10-22', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(25, '1997-03-11', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(26, '1985-07-04', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(27, '1992-11-18', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(28, '1977-02-28', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(29, '1994-09-07', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(30, '1989-05-15', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(31, '1982-12-03', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(32, '1995-08-20', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(33, '1986-04-14', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(34, '1991-10-09', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(35, '1980-06-26', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(64, '1987-03-18', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(65, '1993-09-25', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(66, '1979-01-12', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(67, '1996-07-08', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(68, '1984-11-30', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(69, '1990-05-22', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(70, '1976-08-14', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(71, '1994-02-06', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(72, '1988-12-19', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(73, '1981-04-27', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(74, '1995-10-11', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(75, '1983-06-03', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(76, '1992-09-15', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(77, '1978-01-28', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE()),
+(78, '1997-05-20', 'No especificado', NULL, NULL, NULL, NULL, 0, 'Bronce', GETDATE());
 
+/*
+INSERT INTO Ventas.Cliente
+select
+	*
+from TURISMO_JLLB.Ventas.Cliente
+*/
 
+--Tabla direccion cliente
+SELECT * from ventas.Direccion_Cliente
+INSERT INTO ventas.Direccion_Cliente
+select
+*,
+'Activo' as estado_direccion,
+GETDATE() as fecha_registro
+from TURISMOPERU_JLLB.jllb.direccion_cliente
+where id_persona <> 104
 
+--Tabla reserva
+delete ventas.Reserva
+dbcc checkident ("ventas.Reserva",reseed, 0)
 
+SELECT * from ventas.Reserva
+INSERT INTO ventas.Reserva
+select
+	codigo_reserva,
+	id_cliente,
+	id_paquete,
+	id_empleado,
+	id_alojamiento,
+	id_habitacion,
+	fecha_reserva,
+	fecha_inicio,
+	fecha_fin,
+	numero_personas,
+	precio_total,
+	id_estado_reserva,
+	observaciones,
+	GETDATE() as fecha_registro
+from TURISMOPERU_JLLB.jllb.reserva
+where id_habitacion<40
 
-
-
-
+--Tabla Pago
+delete ventas.pago
+dbcc checkident ("ventas.pago",reseed, 0)
+SELECT * from ventas.Pago
+--INSERT INTO ventas.Pago
+select
+	id_reserva,
+	id_medio_pago,
+	monto,
+	fecha_pago,
+	numero_operacion,
+	comprobante,
+	estado,
+	GETDATE() as fecha_registro
+from TURISMOPERU_JLLB.jllb.pago
+where id_reserva <99
+order by fecha_pago asc
 
 
 --Tabla Reserva_Transporte
@@ -539,6 +671,7 @@ INSERT INTO Transporte.Reserva_Transporte
 select
 *
 from TURISMOPERU_JLLB.jllb.Reserva_Transporte
+where id_vehiculo not in (2,3)
 
 --Tabla Reserva Habitacion
 SELECT * from Hospedaje.Reserva_Habitacion
@@ -551,3 +684,4 @@ select
 	precio_noche,
 	getdate() as fecha_registro
 from TURISMOPERU_JLLB.jllb.reserva_habitacion
+where id_habitacion <40 and id_reserva <99
