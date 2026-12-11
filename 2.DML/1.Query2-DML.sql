@@ -427,3 +427,127 @@ insert into compras.direccion_alojamiento
 select *
 from turismo_jllb.direccion_alojamiento
 */
+
+--Tabla Direccion_Alojamiento
+SELECT * from Hospedaje.Habitacion
+INSERT INTO Hospedaje.Habitacion
+select
+	id_persona,
+	id_alojamiento, numero_habitacion,
+	id_tipo_habitacion,
+	precio_noche,
+	estado,
+	descripcion,
+	getdate() as fecha_Registro
+from TURISMOPERU_JLLB.jllb.habitacion
+where estado <> 'Fuera_Servicio'
+
+--Tabla Proveedor Alojamiento
+SELECT * from Hospedaje.Proveedor_Alojamiento
+INSERT INTO Hospedaje.Proveedor_Alojamiento
+select
+	id_persona,
+	id_alojamiento,
+	GETDATE() as fecha_registro
+from TURISMOPERU_JLLB.jllb.Proveedor_Alojamiento
+
+--Tabla Proveedor Alojamiento
+SELECT * from Transporte.Vehiculo
+INSERT INTO Transporte.Vehiculo
+select
+	id_proveedor,
+	id_tipo_transporte,
+	placa,
+	marca,
+	modelo,
+	capacidad_pasajeros,
+	año_fabricacion,
+	precio_por_km,
+	precio_por_hora,
+	null as precio_dia,
+	CASE
+        WHEN estado = 'En_servicio' THEN 'En Servicio'
+        WHEN estado = 'En_mantenimiento' THEN 'En Mantenimiento'
+        WHEN estado = 'Fuera_servicio' THEN 'Fuera Servicio'
+        ELSE estado
+    END AS estado_vehiculo,
+	GETDATE() as fecha_registro
+from TURISMOPERU_JLLB.jllb.vehiculo
+
+--Tabla Paquete_Hospedaje
+SELECT * from Lugar.Paquete_Hospedaje
+INSERT INTO Lugar.Paquete_Hospedaje
+select
+	*,
+	GETDATE() as fecha_registro
+from TURISMOPERU_JLLB.jllb.Paquete_Hospedaje
+
+--Tabla EMPLEADO
+SELECT * from rrhh.Empleado
+
+select
+	*
+from TURISMOPERU_JLLB.jllb.empleado
+
+INSERT INTO rrhh.Empleado
+VALUES
+(1, 1, 'EMP-001', '2018-03-15', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(2, 2, 'EMP-002', '2019-06-01', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(3, 12, 'EMP-003', '2019-08-20', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(4, 6, 'EMP-004', '2020-01-10', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(5, 14, 'EMP-005', '2020-04-15', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(6, 3, 'EMP-006', '2021-02-01', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(7, 3, 'EMP-007', '2021-05-10', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(8, 3, 'EMP-008', '2022-01-15', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(9, 11, 'EMP-009', '2021-08-20', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(10, 4, 'EMP-010', '2019-11-05', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(11, 4, 'EMP-011', '2020-03-12', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(12, 5, 'EMP-012', '2022-06-01', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(13, 5, 'EMP-013', '2023-01-15', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(14, 9, 'EMP-014', '2020-07-20', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(15, 9, 'EMP-015', '2021-09-01', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(16, 9, 'EMP-016', '2022-11-10', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(17, 7, 'EMP-017', '2021-04-15', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(18, 7, 'EMP-018', '2022-08-20', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(19, 10, 'EMP-019', '2023-03-01', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(20, 13, 'EMP-020', '2022-05-10', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(21, 8, 'EMP-021', '2019-09-15', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE()),
+(22, 15, 'EMP-022', '2021-11-20', NULL, 'Indeterminado', 'Activo', 'Completa', 'General', NULL, NULL, NULL, NULL, GETDATE());
+
+
+INSERT INTO RRHH.empleado
+select
+	*
+from TURISMO_JLLB.RRHH.empleado
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--Tabla Reserva_Transporte
+SELECT * from Transporte.Reserva_Transporte
+INSERT INTO Transporte.Reserva_Transporte
+select
+*
+from TURISMOPERU_JLLB.jllb.Reserva_Transporte
+
+--Tabla Reserva Habitacion
+SELECT * from Hospedaje.Reserva_Habitacion
+INSERT INTO Hospedaje.Reserva_Habitacion
+select
+	id_reserva,
+	id_habitacion,
+	fecha_checkin,
+	fecha_checkout,
+	precio_noche,
+	getdate() as fecha_registro
+from TURISMOPERU_JLLB.jllb.reserva_habitacion
