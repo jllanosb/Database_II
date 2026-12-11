@@ -319,7 +319,37 @@ SELECT
 FROM turismoperu_jllb.jllb.persona
 where id_persona < 104;
 
-Select * from compras.Proveedor
-Select * 
-from turismoperu_jllb.jllb.proveedor pr
-inner join TURISMOPERU_JLLB.jllb.persona pe on pe.id_persona = pr.id_persona 
+INSERT INTO compras.proveedor (
+    idpersona,
+    cod_proveedor,
+    fecha_inicio_relacion,
+    fecha_fin_relacion,
+    sitio_web,
+    requiere_contrato,
+    estado_proveedor,
+    observaciones,
+    idcat_proveedor,
+    fecha_registro
+) VALUES
+(36,  'PROV-00036', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 1, GETDATE()),
+(37,  'PROV-00037', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 1, GETDATE()),
+(38,  'PROV-00038', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 1, GETDATE()),
+(39,  'PROV-00039', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 2, GETDATE()),
+(40,  'PROV-00040', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 2, GETDATE()),
+(41,  'PROV-00041', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 2, GETDATE()),
+(42,  'PROV-00042', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 3, GETDATE()),
+(43,  'PROV-00043', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 3, GETDATE()),
+(44,  'PROV-00044', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 4, GETDATE()),
+(45,  'PROV-00045', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 5, GETDATE()),
+(46,  'PROV-00046', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 5, GETDATE()),
+(47,  'PROV-00047', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 6, GETDATE()),
+(48,  'PROV-00048', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 7, GETDATE()),
+(49,  'PROV-00049', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 7, GETDATE()),
+(50,  'PROV-00050', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 8, GETDATE()),
+(81,  'PROV-00081', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 9, GETDATE()),
+(82,  'PROV-00082', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 10, GETDATE()),
+(83,  'PROV-00083', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 11, GETDATE()),
+(84,  'PROV-00084', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 12, GETDATE()),
+(85,  'PROV-00085', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 13, GETDATE()),
+(86,  'PROV-00086', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 14, GETDATE()),
+(87,  'PROV-00087', '2026-06-19', NULL, NULL, 0, 'Activo', NULL, 15, GETDATE());
