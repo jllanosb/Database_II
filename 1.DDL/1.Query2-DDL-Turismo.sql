@@ -301,16 +301,6 @@ CREATE TABLE RRHH.Persona (
 print 'Tabla Persona Creada';
 go
 
-ALTER TABLE RRHH.Persona
-DROP CONSTRAINT CHK_numero_telefono;
-GO
-
-ALTER TABLE RRHH.Persona
-ADD CONSTRAINT CHK_numero_telefono
-CHECK (
-    LEN(LTRIM(RTRIM(telefono))) BETWEEN 12 AND 20
-    AND telefono NOT LIKE '%[^0-9+()]%'
-);
 GO
 --Crear tabla Persona 
 if OBJECT_ID('RRHH.Cargo', 'U') is not null

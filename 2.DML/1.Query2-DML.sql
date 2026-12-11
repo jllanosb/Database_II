@@ -296,18 +296,30 @@ delete rrhh.Persona
 dbcc checkident ("rrhh.Persona", reseed, 0)
 
 INSERT INTO rrhh.Persona
-Select
-	tipo_persona,
-	nombres,
-	apaterno,
-	amaterno,
-	razon_social,
-	nombre_comercial,
-	id_tipo_documento,
-	numero_documento,
-	'(+51)'+telefono as astelefono,
-	email,
-	id_nacionalidad,
-	estado,
-	GETDATE () as fecha_registro
-from turismoperu_jllb.jllb.persona
+SELECT
+    tipo_persona,
+    nombres,
+    apaterno,
+    amaterno,
+    razon_social,
+    nombre_comercial,
+    id_tipo_documento,
+    numero_documento,
+    CASE 
+        WHEN telefono IS NOT NULL 
+             AND LEN(LTRIM(RTRIM(telefono))) >= 9 
+             AND telefono NOT LIKE '%[^0-9]%'
+        THEN '(+51)' + LTRIM(RTRIM(telefono))
+        ELSE NULL  -- O un valor por defecto válido
+    END AS telefono,
+    email,
+    id_nacionalidad,
+    estado,
+    GETDATE() AS fecha_registro
+FROM turismoperu_jllb.jllb.persona
+where id_persona < 104;
+
+Select * from compras.Proveedor
+Select * 
+from turismoperu_jllb.jllb.proveedor pr
+inner join TURISMOPERU_JLLB.jllb.persona pe on pe.id_persona = pr.id_persona 
